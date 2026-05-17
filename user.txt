@@ -1,0 +1,1 @@
+{"name": "", "password": "$2b$12$dUacRtRESJrqc3GBPGQ6Le8zcqbpOanENHE61db84k5ERSg/eRpL.", "email": "a@gmail.com"}

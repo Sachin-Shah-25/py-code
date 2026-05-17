@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Form</title>
+</head>
+<link rel="stylesheet" href="index.css">
+
+<body>
+
+    <div class="container">
+        <form>
+            <label>Name:</label>
+            <input type="text" id="name" name="name" placeholder="Enter name">
+
+            <label>Email:</label>
+            <input type="email" id="email" name ="email" placeholder="Enter email">
+
+            <label>Password:</label>
+            <input type="text" id="password" name="password" placeholder="Enter password">
+            <button type="submit" id="signup">Signup</button>
+            <button type="submit" id="signin">SignIn</button>
+        </form>
+    </div>
+</body>
+<script>
+    const getNameInput=document.getElementById("name")
+    const getEmailInput=document.getElementById("email")
+    const getPasswordInput=document.getElementById("password")
+    const getSignUp=document.getElementById("signup") 
+    const getSignIn=document.getElementById("signin")
+    getSignUp.addEventListener("click",async(e)=>{
+        e.preventDefault()
+        
+        console.log("you click ")
+        const name=getNameInput.value
+        const email=getEmailInput.value
+        const password=getPasswordInput.value
+       try{
+          const res=await fetch("http://localhost:8000/create-user",{
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json"
+            },
+            body:JSON.stringify({
+                name,email,password
+            })
+        })
+        const result=await res.json()
+        console.log(result)
+        if(!res.ok){
+            console.log("1 ", result.message)
+            throw new Error(result.message)
+        }
+        const getName=result.data.name
+        const getEmail=result.data.email
+        console.log(getName , " ",getEmail)
+        const local=window.localStorage
+        local.setItem("user",JSON.stringify({name:getName,email:getEmail}))
+        
+
+       }catch(e){
+        console.log( " hi error ", e.message)
+       }
+
+        
+    })
+    
+    getSignIn.addEventListener("click",async(e)=>{
+        e.preventDefault();
+        console.log("you click me")
+        const email=getEmailInput.value
+        const password=getPasswordInput.value
+        try{
+            const res=await fetch("http://localhost:8000/login",{
+                method:"POST",
+                headers:{
+                    "Content-Type":"application/json"
+                },
+                body:JSON.stringify({email,password})
+            })
+            const result=await res.json()
+            console.log(result)
+            if(!res.ok){
+                throw new Error(result.message)
+            }
+        }catch(e){
+            console.log(e.message)
+        }
+    })
+</script>
+</html>
